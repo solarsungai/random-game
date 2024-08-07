@@ -12,28 +12,20 @@ a {
 }
 
 .header {
+    width: 93.75vw;
     max-width: 1200px;
     height: 90px;
     margin: 0 auto;
     padding-top: 30px;
-    margin-left: 40px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
 }
-/* 
-.start-screen-gradient {
-    height: 908px;
-    background-image: url("img/start-screen-gradient-background.jpg");
-    background-size: cover;
-    background-position: center;
-}
- */
 
  .start-screen-gradient {
     width: 100%;
-    height: 908px;
+    min-height: 908px;
     background-image: url("img/noise_transparent.png"), radial-gradient(circle at left top, #5B483A, #262425 70%);
     background-size: 130px, cover;
     background-position: 0 0, center;
@@ -41,7 +33,7 @@ a {
  }
 
 .start-screen {
-    height: 908px;
+    min-height: 908px;
     max-width: 1280px;
     margin: 0 auto;
 }
@@ -120,23 +112,59 @@ a {
     right: 0;
 }
 
+.header-burger-ico {
+    width: 30px;
+    height: 22px;
+    position: relative;
+    display: none;
+}
+
+.burger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #F1CDB3;
+    position: absolute;
+    right: 0;
+}
+
+.burger-line:first-child {
+    top: 0;
+}
+
+.burger-line:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.burger-line:last-child {
+    bottom: 0;
+}
+
 .start-screen-main {
-    background-image: url(img/start-screen-puppy.png);
-    background-position: right bottom;
-    background-repeat: no-repeat;
-    max-width: 1200px;
-    height: 728px;
+    width: 93.75%;
     margin: 0 auto;
     margin-top: 90px;
     display: flex;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
+    margin-bottom: 80px;
+}
+
+.start-screen-picture {
+    background-image: url(img/start-screen-puppy.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    width: 58%;
+    height: 728px;
 }
 
 .start-screen-content {
-    margin-bottom: 80px;
+    margin-top: -75px;
     height: 322px;
-    max-width: 460px;
+    width: 460px;
 }
 
 .start-screen-title {
@@ -179,7 +207,7 @@ a {
 }
 
 .about-wrapper {
-    height: 588px;
+    min-height: 588px;
     background-color: #FFFFFF;
     margin: 0 auto;
     display: flex;
@@ -189,12 +217,11 @@ a {
 }
 
 .about {
-    height: 408px;
-    width: 1200px;
+    min-height: 408px;
+    width: 93.75%;
     margin: 0 auto;
     background-color: #FFFFFF;
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 120px;
@@ -262,11 +289,12 @@ a {
 }
 
 .pets-slider {
+    width: 93.75vw;
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
 }
 
 .slider-button {
@@ -302,10 +330,15 @@ a {
     font-weight: bold;
 }
 
+.slider-buttons-320 {
+    display: none;
+}
+
 .slider-cards {
+    width: 82.5%;
     height: 435px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
 }
 
 .slider-card-item {
@@ -315,7 +348,6 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-left: 90px;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
 }
 
@@ -331,14 +363,6 @@ a {
     border: 2px solid #FDDCC4;
     background-color: #FDDCC4;
     cursor: pointer;
-}
-
-.slider-card-item:first-child {
-    margin-left: 53px;
-}
-
-.slider-card-item:last-child {
-    margin-right: 53px;
 }
 
 .pets-slider-card-title {
@@ -394,16 +418,17 @@ a {
 
 .help-wrapper {
     margin: 0 auto;
-    height: 611px;
+    min-height: 611px;
     background-color: #FFFFFF;
+    margin-bottom: -35px;
 }
 
 .help {
     max-width: 1200px;
-    height: 431px;
+    width: 93.75%;
+    min-height: 431px;
     margin: 0 auto;
-    padding-top: 80px;
-    margin-bottom: 100px;
+    margin-top: 35px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -425,23 +450,14 @@ a {
 }
 
 .help-list {
-    width: 1026px;
+    width: 85.5%;
+    min-height: 281px;
+    margin: 0 auto;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 55px;
-}
-
-.help-list-1 {
-    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 11.6959%;
     justify-content: center;
-    gap: 120px;
-}
-
-.help-list-2 {
-    display: inline-flex;
-    justify-content: center;
-    gap: 121px;
+    align-content: space-between;
 }
 
 .help-list-item {
@@ -450,6 +466,7 @@ a {
     justify-content: center;
     align-items: center;
     text-align: center;
+    margin-bottom: 22px;
 }
 
 .help-list-item-text {
@@ -466,14 +483,14 @@ a {
 .donation-wrapper {
     padding-top: 80px;
     margin: 0 auto;
-    height: 462px;
+    min-height: 462px;
     background-color: #F6F6F6;
 }
 
 .donation-content {
     margin: 0 auto;
     max-width: 915px;
-    height: 282px;
+    min-height: 282px;
     display: flex;
     justify-content: center;
     gap: 30px;
@@ -543,7 +560,7 @@ a {
 }
 
 .footer-gradient {
-    height: 350px;
+    min-height: 350px;
     background-image: url("img/noise_transparent.png"), radial-gradient(circle at left top, #5B483A, #262425 70%);
     background-size: 130px, cover;
     background-position: 0 0, center;
@@ -551,15 +568,16 @@ a {
 }
 
 .footer-wrapper {
-    height: 350px;
+    min-height: 350px;
     padding-top: 40px; 
 }
 
 .footer-content {
-    height: 310px;
+    min-height: 310px;
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 160px;
 }
@@ -719,6 +737,28 @@ a {
     margin-left: -5px;
 }
 
+.pets-burger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #000000;
+    position: absolute;
+    right: 0;
+}
+
+.pets-burger-line:first-child {
+    top: 0;
+}
+
+.pets-burger-line:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.pets-burger-line:last-child {
+    bottom: 0;
+}
+
 .pets-friends-container {
     margin: 0 auto;
     background-color: #F6F6F6;
@@ -826,4 +866,664 @@ a {
 .nav-circle-right-1:active, .nav-circle-right-2:active {
     background-color: #F1CDB3;
     cursor: pointer;
+}
+
+/* Media requests style STARTS HERE */
+
+@media (max-width: 1275px) {
+    .help-wrapper {
+        margin-bottom: 100px;
+    }
+
+    .pets-header {
+        width: 92.1875vw;
+    }
+}
+
+@media (max-width: 1220px) {
+
+    .pets-slider-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pets-slider-card:nth-child(7), .pets-slider-card:last-child {
+        display: none;
+    }
+}
+
+@media (max-width: 1200px) {
+    .pets-friends {
+        width: 93.75vw;
+    }
+}
+
+
+@media (max-width: 1168px) {
+    .start-screen-main {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .start-screen-content {
+        margin-top: 0;
+    }
+
+    .start-screen-picture {
+        height: 65vw;
+    }
+}
+
+@media (max-width: 1038px) {
+    .slider-card-item:last-child {
+        display: none;
+    }
+
+    .slider-cards {
+        justify-content: space-around;
+    }
+}
+
+@media (max-width: 940px) {
+.pets-slider-container {
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+}
+}
+
+@media (max-width: 920px) {
+    .donation-wrapper {
+        padding-bottom: 100px;
+    }
+    
+    .donation-content {
+        margin: 0 auto;
+        flex-wrap: wrap;
+        flex-direction: column-reverse;
+        align-items:center;
+        gap: 50px;
+    }
+
+    .donation-text {
+        width: 49.48vw;
+        height: 36.72vw;
+    }
+}
+
+@media (max-width: 906px) {
+    .about {
+        flex-direction: column-reverse;
+        gap: 80px;
+        margin-bottom: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    .header {
+        width: 92.19vw;
+    }
+
+    .nav-list {
+        margin-right: 3px;
+        margin-bottom: 2px;
+    }
+
+    .start-screen-main {
+        margin-top: 60px;
+    }
+
+    .start-screen-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .make-a-friend-button {
+        align-self: center;
+        letter-spacing: 1px;
+    }
+
+    .start-screen-picture {
+        width: 74vw;
+        height: 90.23vw;
+        margin-right: -140px;
+    }
+    
+    .slider-card-item:last-child {
+        display: none;
+    }
+
+    .pets-slider {
+        width: 92vw;
+    }
+
+    .slider-cards {
+        gap: 35px;
+    }
+
+    .help {
+        margin-top: 0;
+        width: 100%;
+    }
+
+    .help-list {
+        width: 83vw;
+        gap:7.81vw;
+        margin-bottom: 5px;
+    }
+
+    .help-list-item {
+        width: 170px;
+        height: 113px;
+        margin-bottom: -5px;
+    }
+
+    .footer-wrapper {
+        padding-top: 10px;
+    }
+
+    .footer-content {
+        gap: 60px;
+    }
+
+    .footer-contacts, .footer-locations {
+        margin-top: 20px;
+    }
+
+    .footer-puppy {
+        margin-top: 2px;
+    }
+
+    .pets-friends-container {
+        padding-bottom: 70px;
+    }
+
+    .pets-friends {
+        padding-bottom: 5px;
+    }
+
+    .pets-friends-title {
+        margin-bottom: 30px;
+    }
+
+    .pets-slider-container {
+        width: 75.52vw;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    .pets-slider-nav {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    
+    .header-nav {
+        display: none;
+    }
+
+    .pets-header-nav {
+        display: none;
+    }
+
+    .header-burger-ico {
+        display: block;
+    }
+}
+
+@media (max-width: 764px) {
+    
+    .slider-card-item:nth-child(2) {
+        display: none;
+    }
+
+    .pets-slider-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 669px) {
+    
+    .donation-wrapper {
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+
+    .donation-content {
+        flex-wrap: nowrap;
+        width: 93.75vw;
+        height: 90vw;
+    }
+
+    .donation-text {
+        width: 93.75vw;
+}
+    .donation-dog {
+        height: auto;
+        flex-shrink: 1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .start-screen-picture {
+        align-self: flex-end;
+        margin-right: 0;
+    }
+
+    .pets-slider-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .pets-slider-card:nth-child(4),  
+    .pets-slider-card:nth-child(5), 
+    .pets-slider-card:nth-child(6) {
+        display: none;
+    }
+}
+
+@media (max-width: 540px) {
+    
+    .start-screen-main {
+        height: auto;
+        justify-content: space-between;
+    }
+    
+    .start-screen-content {
+        width: 92.75vw;
+    }
+
+    .donation-wrapper {
+       display: flex;
+       flex-direction: column;
+       height: auto;
+       padding-bottom: 60px;
+    }
+
+    .donation-content {
+        padding-top: 40px;
+        gap: 100px;
+    }
+
+    .donation-dog {
+        width: 81.25vw;
+        height: auto;
+        max-width: 505px;
+    }
+}
+
+@media (max-width: 454px) {
+    
+    .help-wrapper {
+        margin-bottom: 30px;
+    }
+    
+    .help-list {
+        width: 90.625vw;
+        justify-content: space-between;
+        gap: 30px;
+    }
+    
+    .help-list-item {
+        width: 40.625vw;
+        height: 27.19vw;
+        margin-bottom: 0;
+    }
+    
+    .help-list-item img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .help-list-item-text {
+        font-size: 15px;
+        line-height: 16.5px;
+        margin-top: 20px;
+    }
+    
+}
+
+@media (max-width: 484px) {
+    .about-wrapper {
+        margin-top: 80px;
+    }
+
+    .start-screen-gradient {
+        min-height: 500px;
+    }
+
+    .start-screen {
+       min-height: 500px;
+    }
+
+    .donation-wrapper {
+        height: 149.44vw;
+        padding-bottom: 40px;
+    }
+
+    .donation-content {
+        height: 140vw;
+        padding-top: 0;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .donation-text {
+        height: 67.81vw;
+        text-align: center;
+    }
+    
+    .donation-dog {
+        width: 81.25vw;
+        height: auto;
+        max-width: 505px;
+    }
+    
+}
+
+
+@media (max-width: 430px) {
+.pets-friends-title {
+    font-size: 7.81vw;
+    line-height: 10.16vw;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.donation-button {
+    margin: 0 auto;
+    margin-bottom: 20px;
+    width: 87.81vw;
+    height: 13.44vw;
+}
+
+.credit-card-number {
+    font-size: 4.69vw;
+    letter-spacing: 0.75px;
+}
+}
+
+@media (max-width: 360px) {
+
+    .start-screen-title, .about-content-title, .pets-title, .help-title, .donation-title,
+    .footer-contacts-title, .footer-locations-title {
+        font-size: 7.81vw;
+        line-height: 10.16vw;
+        letter-spacing: 1.5px;
+        text-align: center;
+    }
+
+    .start-screen-main {
+        height: 200vw;
+    }
+
+    .start-screen-content {
+        align-items: center;
+    }
+    
+    .about-content {
+        max-height: 480px;
+    }
+    
+    .pets-slider-nav {
+        gap: 10px;
+    }
+
+    .donation-wrapper {
+        height: 169.44vw;
+    }
+
+    .donation-content {
+        height: 160vw;
+    }
+}
+
+
+@media (max-width: 320px) {
+
+.start-screen-gradient {
+    min-height: 823px;
+}
+
+.start-screen {
+    min-height: 823px;
+}
+
+.header {
+    width: 87.5vw;
+}
+
+.start-screen-main {
+    margin-bottom: 0;
+    height: 210vw;
+    justify-content: space-between;
+}
+
+.start-screen-content {
+    height: 92.5vw;
+    width: 93.75vw;
+    align-items: center;
+}
+
+.start-screen-title {
+    font-size: 7.81vw;
+    line-height: 10.16vw;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.start-screen-subtitle {
+    text-align: center;
+}
+
+.start-screen-picture {
+    width: 81.25vw;
+    height: 84.93vw;
+    align-self: flex-end;
+    margin-right: 0;
+}
+
+.about-wrapper {
+    margin-top: 0;
+}
+
+.about {
+    gap: 42px;
+    margin-bottom: 42px;
+}
+
+.about-content-title {
+    font-size: 7.81vw;
+    line-height: 10.16vw;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.about-content-subtitle {
+    text-align: justify;
+    margin-bottom: 22px;
+}
+
+.about-content {
+    margin: 42px 15px 0 15px;
+    max-height: 154.38vw;
+}
+
+.about-image img {
+    width: 81.25vw;
+    max-height: 110.5vw;
+}
+
+.pets-wrapper {
+    height: 247vw;
+}
+
+.pets {
+    padding-top: 42px;
+}
+
+.pets-title {
+    font-size: 7.81vw;
+    line-height: 10.16vw;
+    margin-bottom: 42px;
+    letter-spacing: 1.5px;
+}
+
+.pets-slider {
+    flex-direction: column;
+    align-items: center;
+}
+
+.slider-cards {
+    width: 84.375vw;
+    gap: 0;
+}
+
+.slider-button {
+    display: none;
+}
+
+.slider-buttons-320 {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.slider-button-320 {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #F1CDB3;
+    border-radius: 100px;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-button-320:first-child {
+    margin-left: 15px;
+}
+
+.slider-button-320:last-child {
+    margin-right: 15px;
+}
+
+.get-to-know-button {
+    margin-top: 42px;
+}
+
+.help-wrapper {
+    height: 232.81vw;
+    margin-bottom: 0;
+}
+
+.help-title {
+    font-size: 7.81vw;
+    line-height: 10.16vw;
+    letter-spacing: 1.3px;
+    margin-top: 42px;
+    margin-bottom: 42px;
+    width: 68.75vw;
+    height: 64px;
+}
+
+.donation-wrapper {
+    height: 169.44vw;
+}
+
+.donation-content {
+    height: 143vw;
+    padding-top: 0;
+    justify-content: space-between;
+    gap: 0;
+}
+
+.donation-text {
+    height: 87.81vw;
+    text-align: center;
+}
+
+.donation-title {
+    font-size: 7.81vw;
+    line-height: 10.16vw;
+    letter-spacing: 1.5px;
+}
+
+.donation-subtitle {
+    letter-spacing: 0.1px;
+    line-height: 24px;
+}
+
+.donation-dog {
+    width: 81.25vw;
+    height: auto;
+    max-width: 505px;
+}
+
+.donation-small-text {
+    text-align: justify;
+    padding: 0 10px;
+}
+
+.footer-content {
+    gap: 40px;
+}
+
+.footer-contacts, .footer-locations {
+    text-align: center;
+}
+
+.footer-locations {
+    margin-top: 0;
+}
+
+.footer-email, .footer-phone {
+    justify-content: center;
+}
+
+.footer-contacts-title, .footer-locations-title {
+    width: 86vw;
+    font-size: 7.81vw;
+    line-height: 10.1563vw;
+    letter-spacing: 1.5px;
+}
+
+.footer-locations-title {
+    margin-left: 13px;
+    margin-bottom: 45px;
+}
+
+.footer-locations-boston {
+    margin-bottom: 40px;
+}
+
+.footer-locations-boston, .footer-locations-london {
+    width: 300px;
+    text-align: left;
+}
+
+.footer-puppy {
+    width: 81.25vw;
+    height: 84.06vw;
+    margin-top: 0;
+}
+
+.pets-header {
+    width: 87.5vw;
+}
+
+.pets-friends-container {
+    padding-bottom: 40px;
+}
+
+.pets-friends {
+    padding-top: 42px;
+}
+
+.pets-friends-title {
+    margin-bottom: 16px;
+}
 }
