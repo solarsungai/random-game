@@ -17,6 +17,7 @@
                     <p class="pets-logo-subtitle">Shelter for pets in Boston</p>
                 </a>
             </div>
+            <div class="header-nav-blackout hidden"></div>
             <nav class="pets-header-nav">
                 <ul class="pets-nav-list">
                     <li class="pets-nav-item">
@@ -42,9 +43,34 @@
     </header>
     <main>
         <div class="pets-friends-container">
+            <div class="modal-window-blackout hidden">
+                <div class="modal-close-button-area">
+                    <div class="modal-close-button">
+                        <div class="modal-close-cross">
+                            <span class="close-button-line"></span>
+                            <span class="close-button-line"></span>
+                        </div>
+                    </div>
+                    <div class="modal-window">
+                        <div class="modal-image"></div>
+                        <div class="modal-content">
+                            <h3 class="modal-title">Jennifer</h3>
+                            <p class="modal-subtitle">Dog - Labrador</p>
+                            <p class="modal-discription">Jennifer is a sweet 2 months old Labrador that is patiently waiting to find a new forever home. This girl really enjoys being able to go outside to run and play, but won't hesitate to play up a storm in the house if she has all of her favorite toys.</p>
+                            <ul class="modal-list">
+                                <li class="modal-list-item"><b>Age:</b> 2 months</li>
+                                <li class="modal-list-item"><b>Inoculations:</b> none</li>
+                                <li class="modal-list-item"><b>Diseases:</b> none</li>
+                                <li class="modal-list-item"><b>Parasites:</b> none</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="pets-friends">
                 <h1 class="pets-friends-title">Our friends who<br>are looking for a house</h1>
                 <div class="pets-slider-container">
+                    <!--
                     <div class="pets-slider-card">
                         <img src="img/pets-katrine.png" alt="Cat Katrine">
                         <p class="pets-slider-card-title">Katrine</p>
@@ -61,7 +87,7 @@
                         <a href="pets.html" class="learn-more-button">Learn more</a>
                     </div>
                     <div class="pets-slider-card">
-                        <img src="img/pets-sophia.png" alt="Puppy Sopia">
+                        <img src="img/pets-sophia.png" alt="Puppy Sophia">
                         <p class="pets-slider-card-title">Sophia</p>
                         <a href="pets.html" class="learn-more-button">Learn more</a>
                     </div>
@@ -81,17 +107,18 @@
                         <a href="pets.html" class="learn-more-button">Learn more</a>
                     </div>
                     <div class="pets-slider-card">
-                        <img src="img/pets-freddie.png" alt="Cet Freddie">
+                        <img src="img/pets-freddie.png" alt="Cat Freddie">
                         <p class="pets-slider-card-title">Freddie</p>
                         <a href="pets.html" class="learn-more-button">Learn more</a>
                     </div>
+                    -->
                 </div>
                 <div class="pets-slider-nav">
-                    <div class="nav-circle nav-circle-left-1">«</div>
-                    <div class="nav-circle nav-circle-left-2">‹</div>
-                    <div class="nav-circle nav-number-circle">1</div>
-                    <div class="nav-circle nav-circle-right-1">›</div>
-                    <div class="nav-circle nav-circle-right-2">»</div>
+                    <div id="nav-first" class="nav-circle nav-circle-left-1">«</div>
+                    <div id="nav-prev" class="nav-circle nav-circle-left-2">‹</div>
+                    <div id="nav-number" class="nav-circle nav-number-circle">1</div>
+                    <div id="nav-next" class="nav-circle nav-circle-right-1">›</div>
+                    <div id="nav-last" class="nav-circle nav-circle-right-2">»</div>
                 </div>
             </div>
         </div>
@@ -137,5 +164,7 @@
             </div>
         </div>
     </footer>
+    <script src="petsDescription.js"></script>
+    <script src="pets.js"></script>
 </body>
 </html>

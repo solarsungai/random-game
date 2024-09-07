@@ -18,6 +18,7 @@
                         <p class="logo-subtitle">Shelter for pets in Boston</p>
                     </a>
                 </div>
+                <div class="header-nav-blackout hidden"></div>
                 <nav class="header-nav">
                     <ul class="nav-list">
                         <li class="nav-item">
@@ -69,10 +70,35 @@
             </div>
         </div>
         <div class="pets-wrapper">
+            <div class="modal-window-blackout hidden">
+                <div class="modal-close-button-area">
+                    <div class="modal-close-button">
+                        <div class="modal-close-cross">
+                            <span class="close-button-line"></span>
+                            <span class="close-button-line"></span>
+                        </div>
+                    </div>
+                    <div class="modal-window">
+                        <div class="modal-image"></div>
+                        <div class="modal-content">
+                            <h3 class="modal-title">Jennifer</h3>
+                            <p class="modal-subtitle">Dog - Labrador</p>
+                            <p class="modal-discription">Jennifer is a sweet 2 months old Labrador that is patiently waiting to find a new forever home. This girl really enjoys being able to go outside to run and play, but won't hesitate to play up a storm in the house if she has all of her favorite toys.</p>
+                            <ul class="modal-list">
+                                <li class="modal-list-item"><b>Age:</b> 2 months</li>
+                                <li class="modal-list-item"><b>Inoculations:</b> none</li>
+                                <li class="modal-list-item"><b>Diseases:</b> none</li>
+                                <li class="modal-list-item"><b>Parasites:</b> none</li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="pets" id="our-friends">
                 <h3 class="pets-title">Our friends who<br>are looking for a house</h3>
                 <div class="pets-slider">
-                    <div class="slider-button"><p class="button-arrow">&#8592;</p></div>
+                    <div class="slider-button left-slider-button"><p class="button-arrow">&#8592;</p></div>
                     <div class="slider-cards">
                         <div class="slider-card-item">
                             <img src="img/pets-katrine.png" alt="Cat Katrine">
@@ -90,7 +116,7 @@
                             <a href="pets.html" class="learn-more-button">Learn more</a>
                         </div>
                     </div>
-                    <div class="slider-button"><p class="button-arrow">&#8594;</p></div>
+                    <div class="slider-button right-slider-button"><p class="button-arrow">&#8594;</p></div>
                     <div class="slider-buttons-320">
                         <div class="slider-button-320"><p class="button-arrow">&#8592;</p></div>
                         <div class="slider-button-320"><p class="button-arrow">&#8594;</p></div>
@@ -198,6 +224,7 @@
             </div>
         </div>
     </footer>
+    <script src="petsDescription.js"></script>
     <script src="index.js"></script>
 </body>
 </html>
