@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio player</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/svg/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-wrapper">
+        <div class="background-blur"></div>
+        <div class="player">
+            <div class="image-wrapper">
+                <div class="player-image"></div>
+            </div>
+            <div class="player-bottom">
+                <div class="artist-song-name">
+                    <div class="artist-name">Beyonce</div>
+                    <div class="song-name">Don't Hurt Yourself</div>
+                </div>
+                <div class="total-time">3:53</div>
+                <input type="range" min="0" max="233.717551" value="0" class="progress-bar">
+                <div class="current-time">0:00</div>
+                <div class="controls">
+                    <div class="prev-button"></div>
+                    <div class="play-pause-button"></div>
+                    <div class="next-button"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-text">© 2024</div>
+        <a href="https://github.com/solarsungai" class="github-link">solarsungai</a>
+        <a href="https://rs.school/courses/javascript-preschool-ru" class="rss-link"></a>
+    </footer>
+    <script src="index.js"></script>
+</body>
+</html>
