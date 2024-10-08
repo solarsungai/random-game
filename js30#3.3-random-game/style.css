@@ -1,0 +1,32 @@
+
+.footer {
+    width: 100%;
+    height: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    font-family: 'Comfortaa', cursive;
+    font-size: 17px;
+    font-weight: 600;
+    background-color: rgb(33, 36, 33);
+    padding-bottom: 10px;
+}
+
+.footer-text {
+    color: #ffffff;
+    margin-left: 20px;
+}
+
+.github-link {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.rss-link {
+    height: 40px;
+    width: 40px;
+    background-image: url("img/RSlogo.svg");
+    background-size: contain;
+    filter: invert(1) grayscale(100%);
+}
