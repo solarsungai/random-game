@@ -71,7 +71,50 @@ circleRock.addEventListener('click', () => {
 
 /* Если юзер выбирает второй кружок, бумагу */
 circlePaper.addEventListener('click', () => {
+    circlePaper.style.border = '3px solid #ee5547';
+    circleRock.classList.add('erase');
+    circleScissors.classList.add('erase');
+    circlePaper.style.position = 'relative';
+    circlePaper.style.transform = 'translateX(calc(-10vh - 20px))';
+    circleScissors.classList.remove('erase');
+    afterCirclesText.innerHTML = 'comp makes its move';
     
+    const interval = setInterval(changeImage, 50);
+    setTimeout(() => {
+        clearInterval(interval);
+
+        if (lastCompImageIndex === 0) {
+            afterCirclesText.innerHTML = 'comp chose a rock';
+            setTimeout(() => {
+                afterCirclesText.innerHTML = 'paper covers rock';
+                setTimeout(() => {
+                    userScore += 1;
+                    userScoreText.innerHTML = userScore;
+                    resultText.innerHTML = `You win!`;
+                }, 1000);
+            }, 1000);
+        }
+        else if (lastCompImageIndex === 1) {
+            afterCirclesText.innerHTML = 'comp chose a paper';
+            setTimeout(() => {
+                afterCirclesText.innerHTML = 'Paper vs Paper';
+                setTimeout(() => {
+                    resultText.innerHTML = `It's a draw`;
+                }, 1000);
+            }, 1000);
+        }
+        else if (lastCompImageIndex === 2) {
+            afterCirclesText.innerHTML = 'comp chose a scissors';
+            setTimeout(() => {
+                afterCirclesText.innerHTML = 'scissors cuts paper';
+                setTimeout(() => {
+                    compScore += 1;
+                    compScoreText.innerHTML = compScore;
+                    resultText.innerHTML = `Comp won :(`;
+                }, 1000);
+            }, 1000);
+        }
+    }, 1500);
 });
 
 /* Если юзер выбирает третий кружок, ножницы */
