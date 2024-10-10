@@ -1,3 +1,4 @@
+/* Глобальные переменные */
 const circleRock = document.querySelector('#circle-one');
 const circlePaper = document.querySelector('#circle-two');
 const circleScissors = document.querySelector('#circle-three');
@@ -8,8 +9,13 @@ const images = [
 ];
 const afterCirclesText = document.querySelector('.after-circles-text');
 const resultText = document.querySelector('.result-text');
+const userScoreText = document.querySelector('.user-score');
+const compScoreText = document.querySelector('.comp-score');
+let userScore = parseInt(userScoreText.textContent, 10);
+let compScore = parseInt(compScoreText.textContent, 10);
 
 
+/* Функция для перетасовки картинок, когда комп делает ход */
 let lastCompImageIndex;
 function changeImage() {
     const randomIndex = Math.floor(Math.random() * 3);
@@ -17,7 +23,7 @@ function changeImage() {
     lastCompImageIndex = randomIndex;
 }
 
-
+/* Если юзер выбирает первый кружок, камень */
 circleRock.addEventListener('click', () => {
     circleRock.style.border = '3px solid #ee5547';
     circlePaper.classList.add('erase');
@@ -43,6 +49,8 @@ circleRock.addEventListener('click', () => {
             setTimeout(() => {
                 afterCirclesText.innerHTML = 'paper covers rock';
                 setTimeout(() => {
+                    compScore += 1;
+                    compScoreText.innerHTML = compScore;
                     resultText.innerHTML = `Comp won :(`;
                 }, 1000);
             }, 1000);
@@ -52,6 +60,8 @@ circleRock.addEventListener('click', () => {
             setTimeout(() => {
                 afterCirclesText.innerHTML = 'rock blunts scissors';
                 setTimeout(() => {
+                    userScore += 1;
+                    userScoreText.innerHTML = userScore;
                     resultText.innerHTML = `You win!`;
                 }, 1000);
             }, 1000);
@@ -59,10 +69,12 @@ circleRock.addEventListener('click', () => {
     }, 1500);
 });
 
+/* Если юзер выбирает второй кружок, бумагу */
 circlePaper.addEventListener('click', () => {
     
 });
 
+/* Если юзер выбирает третий кружок, ножницы */
 circleScissors.addEventListener('click', () => {
     
 });
