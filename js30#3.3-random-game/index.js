@@ -25,20 +25,6 @@ function changeImage() {
     lastCompImageIndex = randomIndex;
 }
 
-/* Функция для возвращения изначального внешнего вида игровому полю */
-function newRoundAfterRock() {
-    circlePaper.classList.remove('erase');
-    circleScissors.classList.remove('erase');
-    circleRock.style.pointerEvents = 'auto';
-    circlePaper.style.pointerEvents = 'auto';
-    circleScissors.style.pointerEvents = 'auto';
-    circleRock.style.border = '2px solid #EE47B0';
-    circleRock.style.margin = '0';
-    circleScissors.style.backgroundImage = `url(${images[2]})`;
-    circleScissors.style.border = `2px solid ${borderColors[2]}`;
-    afterCirclesText.innerHTML = 'make your move';
-}
-
 /* Если юзер выбирает первый кружок, камень */
 circleRock.addEventListener('click', () => {
     circleRock.style.border = '6px solid #EE47B0';
@@ -90,16 +76,32 @@ circleRock.addEventListener('click', () => {
     }, 1500);
 });
 
+/* Функция для возвращения изначального состояния игровому полю после выбора варианта камень */
+function newRoundAfterRock() {
+    circlePaper.classList.remove('erase');
+    circleScissors.classList.remove('erase');
+    circleRock.style.pointerEvents = 'auto';
+    circlePaper.style.pointerEvents = 'auto';
+    circleScissors.style.pointerEvents = 'auto';
+    circleRock.style.border = '2px solid #EE47B0';
+    circleRock.style.margin = '0';
+    circleScissors.style.backgroundImage = `url(${images[2]})`;
+    circleScissors.style.border = `2px solid ${borderColors[2]}`;
+    afterCirclesText.innerHTML = 'make your move';
+}
+
 /* Если юзер выбирает второй кружок, бумагу */
+
 circlePaper.addEventListener('click', () => {
     circlePaper.style.border = '6px solid #47A0FE';
+    circlePaper.style.margin = '-4px -4px';
     circleRock.classList.add('erase');
-    circleScissors.classList.add('erase');
     circlePaper.style.position = 'relative';
     circlePaper.style.transform = 'translateX(calc(-10vh - 20px))';
-    circleScissors.classList.remove('erase');
-    afterCirclesText.innerHTML = 'comp makes its move';
     circlePaper.style.pointerEvents = 'none';
+    circleScissors.style.pointerEvents = 'none';
+    circleRock.style.pointerEvents = 'none';
+    afterCirclesText.innerHTML = 'comp makes its move';
     
     const interval = setInterval(changeImage, 50);
     setTimeout(() => {
@@ -113,7 +115,7 @@ circlePaper.addEventListener('click', () => {
                     userScore += 1;
                     userScoreText.innerHTML = userScore;
                     resultText.innerHTML = `You win!`;
-                    circlePaper.style.pointerEvents = 'auto';
+                    newRoundAfterPaper();
                 }, 1000);
             }, 1000);
         }
@@ -123,7 +125,7 @@ circlePaper.addEventListener('click', () => {
                 afterCirclesText.innerHTML = 'Paper vs Paper';
                 setTimeout(() => {
                     resultText.innerHTML = `It's a draw`;
-                    circlePaper.style.pointerEvents = 'auto';
+                    newRoundAfterPaper();
                 }, 1000);
             }, 1000);
         }
@@ -135,12 +137,27 @@ circlePaper.addEventListener('click', () => {
                     compScore += 1;
                     compScoreText.innerHTML = compScore;
                     resultText.innerHTML = `Comp won :(`;
-                    circlePaper.style.pointerEvents = 'auto';
+                    newRoundAfterPaper();
                 }, 1000);
             }, 1000);
         }
     }, 1500);
 });
+
+/* Функция для возвращения изначального состояния игровому полю после выбора варианта бумага */
+function newRoundAfterPaper() {
+    circleRock.classList.remove('erase');
+    circleRock.style.pointerEvents = 'auto';
+    circlePaper.style.pointerEvents = 'auto';
+    circleScissors.style.pointerEvents = 'auto';
+    circlePaper.style.border = '2px solid #47A0FE';
+    circlePaper.style.margin = '0';
+    circlePaper.style.position = '';
+    circlePaper.style.transform = '';
+    circleScissors.style.backgroundImage = `url(${images[2]})`;
+    circleScissors.style.border = `2px solid ${borderColors[2]}`;
+    afterCirclesText.innerHTML = 'make your move';
+}
 
 /* Если юзер выбирает третий кружок, ножницы */
 circleScissors.addEventListener('click', () => {
