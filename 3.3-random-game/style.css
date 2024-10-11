@@ -1,0 +1,168 @@
+.header {
+    width: 100%;
+    height: 10vh;
+    font-family: 'Roboto';
+    font-weight: 300;
+    font-size: 30px;
+    color: #ffffff;
+    background-color: rgb(33, 36, 33);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    height: 82vh;
+    background-color: #3b3b3e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.current-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-family: 'Roboto';
+    font-weight: 300;
+    font-size: 30px;
+    color: #ffffff;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+}
+
+.user-score-text, .user-score,
+.comp-score, .comp-score-text {
+    width: 10vh;
+    height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-score-text, .user-score {
+    color: #fa6dbf;
+    border: 2px solid #fa6dbf;
+}
+
+.comp-score, .comp-score-text {
+    color: #cf6bf4;
+    border: 2px solid #cf6bf4;
+}
+
+.result-text {
+    height: 6vh;
+    font-family: 'Roboto';
+    font-weight: 300;
+    font-size: 30px;
+    color: #fa6dbf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-field {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 12vh;
+    margin-bottom: 3vh;
+}
+
+.circle {
+    width: 10vh;
+    height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.erase {
+    opacity: 0;
+}
+
+#circle-one {
+    background-image: url(img/rock.jpg);
+    border: 2px solid #EE47B0;
+}
+
+#circle-two {
+    background-image: url(img/paper.jpg);
+    border: 2px solid #47A0FE;
+}
+
+#circle-three {
+    background-image: url(img/scissors.jpg);
+    border: 2px solid #FAC738;
+}
+
+.circle:hover, .circle:focus {
+    cursor: pointer;
+}
+
+.after-circles-text {
+    height: 6vh;
+    font-family: 'Roboto';
+    font-weight: 300;
+    font-size: 30px;
+    color: #47A0FE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer {
+    width: 100%;
+    height: 8vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    font-family: 'Roboto';
+    font-weight: 300;
+    font-size: 20px;
+    background-color: rgb(33, 36, 33);
+}
+
+.footer-text {
+    color: #ffffff;
+    margin-left: 20px;
+}
+
+.github-link {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.rss-link {
+    height: 40px;
+    width: 40px;
+    background-image: url("img/RSlogo.svg");
+    background-size: contain;
+    filter: invert(1) grayscale(100%);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-20px);
+    }
+    60% {
+      transform: translateY(-10px);
+    }
+  }
+
+ .bounce {
+    animation: bounce 0.7s ease;
+  }
