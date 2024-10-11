@@ -7,6 +7,7 @@ const images = [
     'img/paper.jpg',
     'img/scissors.jpg'
 ];
+const borderColors = ['#EE47B0', '#47A0FE', '#FAC738'];
 const afterCirclesText = document.querySelector('.after-circles-text');
 const resultText = document.querySelector('.result-text');
 const userScoreText = document.querySelector('.user-score');
@@ -20,17 +21,34 @@ let lastCompImageIndex;
 function changeImage() {
     const randomIndex = Math.floor(Math.random() * 3);
     circleScissors.style.backgroundImage = `url(${images[randomIndex]})`;
+    circleScissors.style.border = `2px solid ${borderColors[randomIndex]}`;
     lastCompImageIndex = randomIndex;
+}
+
+/* Функция для возвращения изначального внешнего вида игровому полю */
+function newRoundAfterRock() {
+    circlePaper.classList.remove('erase');
+    circleScissors.classList.remove('erase');
+    circleRock.style.pointerEvents = 'auto';
+    circlePaper.style.pointerEvents = 'auto';
+    circleScissors.style.pointerEvents = 'auto';
+    circleRock.style.border = '2px solid #EE47B0';
+    circleRock.style.margin = '0';
+    circleScissors.style.backgroundImage = `url(${images[2]})`;
+    circleScissors.style.border = `2px solid ${borderColors[2]}`;
+    afterCirclesText.innerHTML = 'make your move';
 }
 
 /* Если юзер выбирает первый кружок, камень */
 circleRock.addEventListener('click', () => {
-    circleRock.style.border = '3px solid #ee5547';
+    circleRock.style.border = '6px solid #EE47B0';
+    circleRock.style.margin = '-4px -4px';
     circlePaper.classList.add('erase');
-    circleScissors.classList.add('erase');
-    circleScissors.classList.remove('erase');
+    circlePaper.style.pointerEvents = 'none';
+    circleScissors.style.pointerEvents = 'none';
+    circleRock.style.pointerEvents = 'none';
     afterCirclesText.innerHTML = 'comp makes its move';
-    
+
     const interval = setInterval(changeImage, 50);
     setTimeout(() => {
         clearInterval(interval);
@@ -41,6 +59,7 @@ circleRock.addEventListener('click', () => {
                 afterCirclesText.innerHTML = 'Rock vs Rock';
                 setTimeout(() => {
                     resultText.innerHTML = `It's a draw`;
+                    newRoundAfterRock();
                 }, 1000);
             }, 1000);
         }
@@ -52,6 +71,7 @@ circleRock.addEventListener('click', () => {
                     compScore += 1;
                     compScoreText.innerHTML = compScore;
                     resultText.innerHTML = `Comp won :(`;
+                    newRoundAfterRock();
                 }, 1000);
             }, 1000);
         }
@@ -63,6 +83,7 @@ circleRock.addEventListener('click', () => {
                     userScore += 1;
                     userScoreText.innerHTML = userScore;
                     resultText.innerHTML = `You win!`;
+                    newRoundAfterRock();
                 }, 1000);
             }, 1000);
         }
@@ -71,13 +92,14 @@ circleRock.addEventListener('click', () => {
 
 /* Если юзер выбирает второй кружок, бумагу */
 circlePaper.addEventListener('click', () => {
-    circlePaper.style.border = '3px solid #ee5547';
+    circlePaper.style.border = '6px solid #47A0FE';
     circleRock.classList.add('erase');
     circleScissors.classList.add('erase');
     circlePaper.style.position = 'relative';
     circlePaper.style.transform = 'translateX(calc(-10vh - 20px))';
     circleScissors.classList.remove('erase');
     afterCirclesText.innerHTML = 'comp makes its move';
+    circlePaper.style.pointerEvents = 'none';
     
     const interval = setInterval(changeImage, 50);
     setTimeout(() => {
@@ -91,6 +113,7 @@ circlePaper.addEventListener('click', () => {
                     userScore += 1;
                     userScoreText.innerHTML = userScore;
                     resultText.innerHTML = `You win!`;
+                    circlePaper.style.pointerEvents = 'auto';
                 }, 1000);
             }, 1000);
         }
@@ -100,6 +123,7 @@ circlePaper.addEventListener('click', () => {
                 afterCirclesText.innerHTML = 'Paper vs Paper';
                 setTimeout(() => {
                     resultText.innerHTML = `It's a draw`;
+                    circlePaper.style.pointerEvents = 'auto';
                 }, 1000);
             }, 1000);
         }
@@ -111,6 +135,7 @@ circlePaper.addEventListener('click', () => {
                     compScore += 1;
                     compScoreText.innerHTML = compScore;
                     resultText.innerHTML = `Comp won :(`;
+                    circlePaper.style.pointerEvents = 'auto';
                 }, 1000);
             }, 1000);
         }
