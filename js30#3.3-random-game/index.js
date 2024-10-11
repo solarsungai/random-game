@@ -41,53 +41,75 @@ function changeImageScissors() {
 /* ROCK user option */
 
 circleRock.addEventListener('click', () => {
+    circleRock.classList.add('bounce');
     circleRock.style.border = '6px solid #EE47B0';
     circleRock.style.margin = '-4px -4px';
-    circlePaper.classList.add('erase');
-    circlePaper.style.pointerEvents = 'none';
-    circleScissors.style.pointerEvents = 'none';
-    circleRock.style.pointerEvents = 'none';
-    afterCirclesText.innerHTML = 'comp makes its move';
+    afterCirclesText.innerHTML = 'rock';
+    afterCirclesText.style.fontWeight = '400';
+    afterCirclesText.style.color = '#EE47B0';
+    
+    circleRock.addEventListener('animationend', () => {
+        circleRock.classList.remove('bounce');
+        circlePaper.classList.add('erase');
+        circlePaper.style.pointerEvents = 'none';
+        circleScissors.style.pointerEvents = 'none';
+        circleRock.style.pointerEvents = 'none';
+        afterCirclesText.innerHTML = 'comp makes its move';
+        afterCirclesText.style.fontWeight = '300';
+        afterCirclesText.style.color = '#36EED9';
 
-    const interval = setInterval(changeImage, 50);
-    setTimeout(() => {
-        clearInterval(interval);
-
-        if (lastCompImageIndex === 0) {
-            afterCirclesText.innerHTML = 'comp chose a rock';
-            setTimeout(() => {
-                afterCirclesText.innerHTML = 'Rock vs Rock';
+        const interval = setInterval(changeImage, 50);
+        setTimeout(() => {
+            clearInterval(interval);
+        
+            if (lastCompImageIndex === 0) {
+                afterCirclesText.innerHTML = 'rock';
+                afterCirclesText.style.fontWeight = '400';
+                afterCirclesText.style.color = '#EE47B0';
                 setTimeout(() => {
-                    resultText.innerHTML = `It's a draw`;
-                    newRoundAfterRock();
+                    afterCirclesText.innerHTML = 'rock vs rock';
+                    afterCirclesText.style.fontWeight = '300';
+                    afterCirclesText.style.color = '#36EED9';
+                    setTimeout(() => {
+                        resultText.innerHTML = `It's a draw`;
+                        newRoundAfterRock();
+                    }, 1000);
                 }, 1000);
-            }, 1000);
-        }
-        else if (lastCompImageIndex === 1) {
-            afterCirclesText.innerHTML = 'comp chose a paper';
-            setTimeout(() => {
-                afterCirclesText.innerHTML = 'paper covers rock';
+            }
+            else if (lastCompImageIndex === 1) {
+                afterCirclesText.innerHTML = 'paper';
+                afterCirclesText.style.fontWeight = '400';
+                afterCirclesText.style.color = '#47A0FE';
                 setTimeout(() => {
-                    compScore += 1;
-                    compScoreText.innerHTML = compScore;
-                    resultText.innerHTML = `Comp won :(`;
-                    newRoundAfterRock();
+                    afterCirclesText.innerHTML = 'paper covers rock';
+                    afterCirclesText.style.fontWeight = '300';
+                    afterCirclesText.style.color = '#36EED9';
+                    setTimeout(() => {
+                        compScore += 1;
+                        compScoreText.innerHTML = compScore;
+                        resultText.innerHTML = `Comp won :(`;
+                        newRoundAfterRock();
+                    }, 1000);
                 }, 1000);
-            }, 1000);
-        }
-        else if (lastCompImageIndex === 2) {
-            afterCirclesText.innerHTML = 'comp chose a scissors';
-            setTimeout(() => {
-                afterCirclesText.innerHTML = 'rock blunts scissors';
+            }
+            else if (lastCompImageIndex === 2) {
+                afterCirclesText.innerHTML = 'scissors';
+                afterCirclesText.style.fontWeight = '400';
+                afterCirclesText.style.color = '#FAC738';
                 setTimeout(() => {
-                    userScore += 1;
-                    userScoreText.innerHTML = userScore;
-                    resultText.innerHTML = `You win!`;
-                    newRoundAfterRock();
+                    afterCirclesText.innerHTML = 'rock blunts scissors';
+                    afterCirclesText.style.fontWeight = '300';
+                    afterCirclesText.style.color = '#36EED9';
+                    setTimeout(() => {
+                        userScore += 1;
+                        userScoreText.innerHTML = userScore;
+                        resultText.innerHTML = `You win!`;
+                        newRoundAfterRock();
+                    }, 1000);
                 }, 1000);
-            }, 1000);
-        }
-    }, 1500);
+            }
+        }, 1500);
+    });
 });
 
 /* ROCK - return to the original status */
@@ -102,6 +124,7 @@ function newRoundAfterRock() {
     circleScissors.style.backgroundImage = `url(${images[2]})`;
     circleScissors.style.border = `2px solid ${borderColors[2]}`;
     afterCirclesText.innerHTML = 'make your move';
+    afterCirclesText.style.color = '#47A0FE';
 }
 
 
