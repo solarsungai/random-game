@@ -25,7 +25,21 @@ function changeImage() {
     lastCompImageIndex = randomIndex;
 }
 
-/* Если юзер выбирает первый кружок, камень */
+/* Функция для перетасовки картинок, когда комп делает ход - для варианта SCISSORS */
+function changeImageScissors() {
+    const randomIndex = Math.floor(Math.random() * 3);
+    circlePaper.classList.remove('erase');
+    circlePaper.style.position = 'relative';
+    circlePaper.style.transform = 'translateX(calc(10vh + 20px))';
+    circlePaper.style.backgroundImage = `url(${images[randomIndex]})`;
+    circlePaper.style.border = `2px solid ${borderColors[randomIndex]}`;
+    lastCompImageIndex = randomIndex;
+}
+
+
+
+/* ROCK user option */
+
 circleRock.addEventListener('click', () => {
     circleRock.style.border = '6px solid #EE47B0';
     circleRock.style.margin = '-4px -4px';
@@ -76,7 +90,7 @@ circleRock.addEventListener('click', () => {
     }, 1500);
 });
 
-/* Функция для возвращения изначального состояния игровому полю после выбора варианта камень */
+/* ROCK - return to the original status */
 function newRoundAfterRock() {
     circlePaper.classList.remove('erase');
     circleScissors.classList.remove('erase');
@@ -90,7 +104,9 @@ function newRoundAfterRock() {
     afterCirclesText.innerHTML = 'make your move';
 }
 
-/* Если юзер выбирает второй кружок, бумагу */
+
+
+/* PAPER user option */
 
 circlePaper.addEventListener('click', () => {
     circlePaper.style.border = '6px solid #47A0FE';
@@ -144,7 +160,7 @@ circlePaper.addEventListener('click', () => {
     }, 1500);
 });
 
-/* Функция для возвращения изначального состояния игровому полю после выбора варианта бумага */
+/* PAPER - return to the original status */
 function newRoundAfterPaper() {
     circleRock.classList.remove('erase');
     circleRock.style.pointerEvents = 'auto';
@@ -159,7 +175,77 @@ function newRoundAfterPaper() {
     afterCirclesText.innerHTML = 'make your move';
 }
 
-/* Если юзер выбирает третий кружок, ножницы */
+
+
+/* SCISSORS user option */
+
 circleScissors.addEventListener('click', () => {
+    circleScissors.style.border = '6px solid #FAC738';
+    circleScissors.style.margin = '-4px -4px';
+    circleRock.classList.add('erase');
+    circlePaper.classList.add('erase');
+    circleScissors.style.position = 'relative';
+    circleScissors.style.transform = 'translateX(calc(-20vh - 40px))';
+    circleScissors.style.pointerEvents = 'none';
+    circlePaper.style.pointerEvents = 'none';
+    circleRock.style.pointerEvents = 'none';
+    afterCirclesText.innerHTML = 'comp makes its move';
     
+    const interval = setInterval(changeImageScissors, 50);
+    setTimeout(() => {
+        clearInterval(interval);
+
+        if (lastCompImageIndex === 0) {
+            afterCirclesText.innerHTML = 'comp chose a rock';
+            setTimeout(() => {
+                afterCirclesText.innerHTML = 'rock blunts scissors';
+                setTimeout(() => {
+                    compScore += 1;
+                    compScoreText.innerHTML = compScore;
+                    resultText.innerHTML = `Comp won :(`;
+                    newRoundAfterScissors();
+                }, 1000);
+            }, 1000);
+        }
+        else if (lastCompImageIndex === 1) {
+            afterCirclesText.innerHTML = 'comp chose a paper';
+            setTimeout(() => {
+                afterCirclesText.innerHTML = 'scissors cuts paper';
+                setTimeout(() => {
+                    userScore += 1;
+                    userScoreText.innerHTML = userScore;
+                    resultText.innerHTML = `You win!`;
+                    newRoundAfterScissors();
+                }, 1000);
+            }, 1000);
+        }
+        else if (lastCompImageIndex === 2) {
+            afterCirclesText.innerHTML = 'comp chose a scissors';
+            setTimeout(() => {
+                afterCirclesText.innerHTML = 'Scissors vs Scissors';
+                setTimeout(() => {
+                    resultText.innerHTML = `It's a draw`;
+                    newRoundAfterScissors();
+                }, 1000);
+            }, 1000);
+        }
+    }, 1500);
 });
+
+/* SCISSORS - return to the original status */
+function newRoundAfterScissors() {
+    circleRock.classList.remove('erase');
+    circleRock.style.pointerEvents = 'auto';
+    circlePaper.style.pointerEvents = 'auto';
+    circleScissors.style.pointerEvents = 'auto';
+    circleScissors.style.position = '';
+    circleScissors.style.transform = '';
+    circleScissors.style.backgroundImage = `url(${images[2]})`;
+    circleScissors.style.border = '2px solid #FAC738';
+    circleScissors.style.margin = '0';
+    circlePaper.style.position = '';
+    circlePaper.style.transform = '';
+    circlePaper.style.backgroundImage = `url(${images[1]})`;
+    circlePaper.style.border = `2px solid #47A0FE`;
+    afterCirclesText.innerHTML = 'make your move';
+}
