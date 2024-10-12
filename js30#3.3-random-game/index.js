@@ -1,4 +1,8 @@
 /* Глобальные переменные */
+const headerText = document.querySelector('.header-text');
+const currentScoreBlock = document.querySelector('.current-score');
+const gameFieldBlock = document.querySelector('.game-field');
+const resultTable = document.querySelector('.result-table');
 const circleRock = document.querySelector('#circle-one');
 const circlePaper = document.querySelector('#circle-two');
 const circleScissors = document.querySelector('#circle-three');
@@ -125,8 +129,13 @@ function newRoundAfterRock() {
     circleRock.style.margin = '0';
     circleScissors.style.backgroundImage = `url(${images[2]})`;
     circleScissors.style.border = `2px solid ${borderColors[2]}`;
-    afterCirclesText.innerHTML = 'make your move';
-    afterCirclesText.style.color = '#47A0FE';
+    if (userScore + compScore === 10) {
+        endGame(userScore, compScore);
+    }
+    else if (userScore + compScore < 10) {
+        afterCirclesText.innerHTML = 'make your move';
+        afterCirclesText.style.color = '#47A0FE';
+    }
 }
 
 
@@ -221,8 +230,13 @@ function newRoundAfterPaper() {
     circlePaper.style.transform = '';
     circleScissors.style.backgroundImage = `url(${images[2]})`;
     circleScissors.style.border = `2px solid ${borderColors[2]}`;
-    afterCirclesText.innerHTML = 'make your move';
-    afterCirclesText.style.color = '#47A0FE';
+    if (userScore + compScore === 10) {
+        endGame(userScore, compScore);
+    }
+    else if (userScore + compScore < 10) {
+        afterCirclesText.innerHTML = 'make your move';
+        afterCirclesText.style.color = '#47A0FE';
+    }
 }
 
 
@@ -321,20 +335,18 @@ function newRoundAfterScissors() {
     circlePaper.style.transform = '';
     circlePaper.style.backgroundImage = `url(${images[1]})`;
     circlePaper.style.border = `2px solid #47A0FE`;
-    afterCirclesText.innerHTML = 'make your move';
-    afterCirclesText.style.color = '#47A0FE';
-}
-
-     /*
     if (userScore + compScore === 10) {
-        endGame();
+        endGame(userScore, compScore);
     }
     else if (userScore + compScore < 10) {
+        afterCirclesText.innerHTML = 'make your move';
+        afterCirclesText.style.color = '#47A0FE';
+    }
+}
 
 
-/* END GAME function 
 
-console.log(`Комп выбрал ${lastCompImageIndex} User - ${userScore}, Comp - ${compScore}`);
+/* END GAME function */
 
 function endGame(userScore, compScore) {
     let gameResults = JSON.parse(localStorage.getItem('gameResults')) || [];
@@ -342,37 +354,48 @@ function endGame(userScore, compScore) {
     const newResult = {
         userScore,
         compScore,
-        date: new Date().toLocaleString()
+        date: new Date().toLocaleString('en-US', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+        }).replace(',', '')
     };
 
     gameResults.push(newResult);
     localStorage.setItem('gameResults', JSON.stringify(gameResults));
 
-    const lastTenResults = gameResults.slice(-10);
+    currentScoreBlock.classList.add('erase');
+    resultText.classList.add('erase');
+    gameFieldBlock.classList.add('erase');
+    afterCirclesText.classList.add('erase');
+    headerText.classList.add('erase');
 
-    const table = document.createElement('table');
-    table.innerHTML = `
-        <tr>
-            <th>date</th>
-            <th>user</th>
-            <th>comp</th>
-        </tr>
-    `;
+    setTimeout(() => {
+        currentScoreBlock.style.display = 'none';
+        resultText.style.display = 'none';
+        gameFieldBlock.style.display = 'none';
+        afterCirclesText.style.display = 'none';
 
-    lastTenResults.forEach(result => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-            <td>${result.date}</td>
-            <td>${result.userScore}</td>
-            <td>${result.compScore}</td>
-        `;
-        table.appendChild(row);
-    });
+        headerText.innerHTML = "RESULTS TABLE&nbsp;&nbsp;&nbsp;for last 10 games";
+        headerText.classList.remove('erase');
+        resultTable.classList.add('appearance');
 
-    document.body.appendChild(table);
+        const lastTenResults = gameResults.slice(-10);
+        lastTenResults.forEach(result => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${result.date}</td>
+                <td>${result.userScore}</td>
+                <td>${result.compScore}</td>
+            `;
+            resultTable.appendChild(row);
+        });
+    }, 1500);
 
     userScore = 0;
     compScore = 0;
 }
 
-*/
+/* console.log(`Комп выбрал ${lastCompImageIndex} User - ${userScore}, Comp - ${compScore}`); */

@@ -11,6 +11,11 @@
     align-items: center;
 }
 
+.header-text {
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
 .game {
     height: 82vh;
     background-color: #3b3b3e;
@@ -31,6 +36,8 @@
     color: #ffffff;
     margin-top: 3vh;
     margin-bottom: 3vh;
+    opacity: 1;
+    transition: opacity 1s ease;
 }
 
 .user-score-text, .user-score,
@@ -61,6 +68,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    opacity: 1;
+    transition: opacity 1s ease;
 }
 
 .game-field {
@@ -70,6 +79,8 @@
     gap: 20px;
     margin-top: 12vh;
     margin-bottom: 3vh;
+    opacity: 1;
+    transition: opacity 1s ease;
 }
 
 .circle {
@@ -84,10 +95,6 @@
     background-repeat: no-repeat;
     opacity: 1;
     transition: opacity 0.5s ease, transform 0.7s ease;
-}
-
-.erase {
-    opacity: 0;
 }
 
 #circle-one {
@@ -118,6 +125,56 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.erase {
+    opacity: 0;
+}
+
+.result-table {
+    font-family: 'Roboto';
+    font-weight: 300;
+    font-size: 30px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.appearance {
+    visibility: visible;
+    opacity: 1;
+}
+
+th {
+    width: 10vh;
+    font-size: 35px;
+    text-align: center;
+    padding-bottom: 1.5vh;
+    border-bottom: 3px solid #cf6bf4;
+    color: #cf6bf4;
+}
+
+th:first-child {
+    width: 20vh;
+}
+
+th:last-child, 
+td:last-child {
+    padding-right: 1.2vh;
+}
+
+td {
+    width: 10vh;
+    text-align: center;
+    padding-top: 1.5vh;
+    padding-bottom: 1vh;
+    color: #fa6dbf;
+}
+
+td:first-child {
+    padding-top: 0;
 }
 
 .footer {
