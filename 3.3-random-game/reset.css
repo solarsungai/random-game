@@ -54,6 +54,7 @@ q:before, q:after {
 }
 
 table {
+    table-layout: fixed;
 	border-collapse: collapse;
 	border-spacing: 0;
 }

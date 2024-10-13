@@ -1,1 +1,1 @@
-https://rolling-scopes-school.github.io/solarsungai-JSFEPRESCHOOL2024Q2/index.html
+https://rolling-scopes-school.github.io/solarsungai-JSFEPRESCHOOL2024Q2/3.3-random-game/index.html
