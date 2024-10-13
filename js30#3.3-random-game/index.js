@@ -1,8 +1,13 @@
 /* Глобальные переменные */
 const headerText = document.querySelector('.header-text');
 const currentScoreBlock = document.querySelector('.current-score');
+const endGameText = document.querySelector('.end-game-text');
+const endGameResult = document.querySelector('.end-game-result');
+const endGameUserScore = document.querySelector('.end-game-user-score');
+const endGameCompScore = document.querySelector('.end-game-comp-score');
 const gameFieldBlock = document.querySelector('.game-field');
 const resultTable = document.querySelector('.result-table');
+const restartButton = document.querySelector('.restart-button');
 const circleRock = document.querySelector('#circle-one');
 const circlePaper = document.querySelector('#circle-two');
 const circleScissors = document.querySelector('#circle-three');
@@ -49,7 +54,6 @@ circleRock.addEventListener('click', () => {
     circleRock.style.border = '6px solid #EE47B0';
     circleRock.style.margin = '-4px -4px';
     afterCirclesText.innerHTML = 'rock';
-    afterCirclesText.style.fontWeight = '400';
     afterCirclesText.style.color = '#EE47B0';
     
     function rockAnimationEnd() {
@@ -59,8 +63,7 @@ circleRock.addEventListener('click', () => {
         circleScissors.style.pointerEvents = 'none';
         circleRock.style.pointerEvents = 'none';
         afterCirclesText.innerHTML = 'comp makes its move';
-        afterCirclesText.style.fontWeight = '300';
-        afterCirclesText.style.color = '#36EED9';
+        afterCirclesText.style.color = '#cf6bf4';
 
         const interval = setInterval(changeImage, 50);
         setTimeout(() => {
@@ -68,48 +71,51 @@ circleRock.addEventListener('click', () => {
         
             if (lastCompImageIndex === 0) {
                 afterCirclesText.innerHTML = 'rock';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#EE47B0';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'rock vs rock';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
-                    setTimeout(() => {
+                    afterCirclesText.style.color = '#cf6bf4';
+                    setTimeout(() => {   
                         resultText.innerHTML = `It's a draw`;
-                        newRoundAfterRock();
-                    }, 1000);
+                        resultText.style.color = '#cf6bf4';
+                        setTimeout(() => {
+                            newRoundAfterRock();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             else if (lastCompImageIndex === 1) {
                 afterCirclesText.innerHTML = 'paper';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#47A0FE';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'paper covers rock';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
-                    setTimeout(() => {
+                    afterCirclesText.style.color = '#cf6bf4';
+                    setTimeout(() => { 
                         compScore += 1;
                         compScoreText.innerHTML = compScore;
                         resultText.innerHTML = `Comp won :(`;
-                        newRoundAfterRock();
-                    }, 1000);
+                        resultText.style.color = '#cf6bf4';
+                        setTimeout(() => {
+                            newRoundAfterRock();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             else if (lastCompImageIndex === 2) {
                 afterCirclesText.innerHTML = 'scissors';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#FAC738';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'rock blunts scissors';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
-                    setTimeout(() => {
+                    afterCirclesText.style.color = '#cf6bf4';
+                    setTimeout(() => { 
                         userScore += 1;
                         userScoreText.innerHTML = userScore;
                         resultText.innerHTML = `You win!`;
-                        newRoundAfterRock();
-                    }, 1000);
+                        resultText.style.color = '#fa6dbf';
+                        setTimeout(() => {
+                            newRoundAfterRock();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             circleRock.removeEventListener('animationend', rockAnimationEnd);
@@ -129,12 +135,14 @@ function newRoundAfterRock() {
     circleRock.style.margin = '0';
     circleScissors.style.backgroundImage = `url(${images[2]})`;
     circleScissors.style.border = `2px solid ${borderColors[2]}`;
-    if (userScore + compScore === 10) {
+    if (userScore + compScore === 9) {
         endGame(userScore, compScore);
     }
-    else if (userScore + compScore < 10) {
+    else if (userScore + compScore < 9) {
         afterCirclesText.innerHTML = 'make your move';
-        afterCirclesText.style.color = '#47A0FE';
+        afterCirclesText.style.color = '#cf6bf4';
+        resultText.innerHTML = `the game continues until 9 points in total`;
+        resultText.style.color = '#fa6dbf';
     }
 }
 
@@ -147,7 +155,6 @@ circlePaper.addEventListener('click', () => {
     circlePaper.style.border = '6px solid #47A0FE';
     circlePaper.style.margin = '-4px -4px';
     afterCirclesText.innerHTML = 'paper';
-    afterCirclesText.style.fontWeight = '400';
     afterCirclesText.style.color = '#47A0FE';
 
     function paperAnimationEnd() {
@@ -159,8 +166,7 @@ circlePaper.addEventListener('click', () => {
         circleScissors.style.pointerEvents = 'none';
         circleRock.style.pointerEvents = 'none';
         afterCirclesText.innerHTML = 'comp makes its move';
-        afterCirclesText.style.fontWeight = '300';
-        afterCirclesText.style.color = '#36EED9';
+        afterCirclesText.style.color = '#cf6bf4';
     
         const interval = setInterval(changeImage, 50);
         setTimeout(() => {
@@ -168,48 +174,51 @@ circlePaper.addEventListener('click', () => {
 
             if (lastCompImageIndex === 0) {
                 afterCirclesText.innerHTML = 'rock';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#EE47B0';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'paper covers rock';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
+                    afterCirclesText.style.color = '#cf6bf4';
                     setTimeout(() => {
                         userScore += 1;
                         userScoreText.innerHTML = userScore;
                         resultText.innerHTML = `You win!`;
-                        newRoundAfterPaper();
-                    }, 1000);
+                        resultText.style.color = '#fa6dbf';
+                        setTimeout(() => {
+                            newRoundAfterPaper();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             else if (lastCompImageIndex === 1) {
                 afterCirclesText.innerHTML = 'paper';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#47A0FE';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'paper vs paper';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
+                    afterCirclesText.style.color = '#cf6bf4';
                     setTimeout(() => {
                         resultText.innerHTML = `It's a draw`;
-                        newRoundAfterPaper();
-                    }, 1000);
+                        resultText.style.color = '#cf6bf4';
+                        setTimeout(() => {
+                            newRoundAfterPaper();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             else if (lastCompImageIndex === 2) {
                 afterCirclesText.innerHTML = 'scissors';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#FAC738';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'scissors cuts paper';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
+                    afterCirclesText.style.color = '#cf6bf4';
                     setTimeout(() => {
                         compScore += 1;
                         compScoreText.innerHTML = compScore;
                         resultText.innerHTML = `Comp won :(`;
-                        newRoundAfterPaper();
-                    }, 1000);
+                        resultText.style.color = '#cf6bf4';
+                        setTimeout(() => {
+                            newRoundAfterPaper();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             circlePaper.removeEventListener('animationend', paperAnimationEnd);
@@ -230,12 +239,14 @@ function newRoundAfterPaper() {
     circlePaper.style.transform = '';
     circleScissors.style.backgroundImage = `url(${images[2]})`;
     circleScissors.style.border = `2px solid ${borderColors[2]}`;
-    if (userScore + compScore === 10) {
+    if (userScore + compScore === 9) {
         endGame(userScore, compScore);
     }
-    else if (userScore + compScore < 10) {
+    else if (userScore + compScore < 9) {
         afterCirclesText.innerHTML = 'make your move';
-        afterCirclesText.style.color = '#47A0FE';
+        afterCirclesText.style.color = '#cf6bf4';
+        resultText.innerHTML = `the game continues until 9 points in total`;
+        resultText.style.color = '#fa6dbf';
     }
 }
 
@@ -248,7 +259,6 @@ circleScissors.addEventListener('click', () => {
     circleScissors.style.border = '6px solid #FAC738';
     circleScissors.style.margin = '-4px -4px';
     afterCirclesText.innerHTML = 'scissors';
-    afterCirclesText.style.fontWeight = '400';
     afterCirclesText.style.color = '#FAC738';
 
     function scissorsAnimationEnd() {
@@ -261,8 +271,7 @@ circleScissors.addEventListener('click', () => {
         circlePaper.style.pointerEvents = 'none';
         circleRock.style.pointerEvents = 'none';
         afterCirclesText.innerHTML = 'comp makes its move';
-        afterCirclesText.style.fontWeight = '300';
-        afterCirclesText.style.color = '#36EED9';
+        afterCirclesText.style.color = '#cf6bf4';
 
         const interval = setInterval(changeImageScissors, 50);
         setTimeout(() => {
@@ -270,48 +279,51 @@ circleScissors.addEventListener('click', () => {
 
             if (lastCompImageIndex === 0) {
                 afterCirclesText.innerHTML = 'rock';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#EE47B0';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'rock blunts scissors';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
+                    afterCirclesText.style.color = '#cf6bf4';
                     setTimeout(() => {
                         compScore += 1;
                         compScoreText.innerHTML = compScore;
                         resultText.innerHTML = `Comp won :(`;
-                        newRoundAfterScissors();
-                    }, 1000);
+                        resultText.style.color = '#cf6bf4';
+                        setTimeout(() => {
+                            newRoundAfterScissors();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             else if (lastCompImageIndex === 1) {
                 afterCirclesText.innerHTML = 'paper';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#47A0FE';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'scissors cuts paper';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
+                    afterCirclesText.style.color = '#cf6bf4';
                     setTimeout(() => {
                         userScore += 1;
                         userScoreText.innerHTML = userScore;
                         resultText.innerHTML = `You win!`;
-                        newRoundAfterScissors();
-                    }, 1000);
+                        resultText.style.color = '#fa6dbf';
+                        setTimeout(() => {
+                            newRoundAfterScissors();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             else if (lastCompImageIndex === 2) {
                 afterCirclesText.innerHTML = 'scissors';
-                afterCirclesText.style.fontWeight = '400';
                 afterCirclesText.style.color = '#FAC738';
                 setTimeout(() => {
                     afterCirclesText.innerHTML = 'scissors vs scissors';
-                    afterCirclesText.style.fontWeight = '300';
-                    afterCirclesText.style.color = '#36EED9';
+                    afterCirclesText.style.color = '#cf6bf4';
                     setTimeout(() => {
                         resultText.innerHTML = `It's a draw`;
-                        newRoundAfterScissors();
-                    }, 1000);
+                        resultText.style.color = '#cf6bf4';
+                        setTimeout(() => {
+                            newRoundAfterScissors();
+                        }, 1500);
+                    }, 900);
                 }, 1000);
             }
             circleScissors.removeEventListener('animationend', scissorsAnimationEnd);
@@ -335,12 +347,14 @@ function newRoundAfterScissors() {
     circlePaper.style.transform = '';
     circlePaper.style.backgroundImage = `url(${images[1]})`;
     circlePaper.style.border = `2px solid #47A0FE`;
-    if (userScore + compScore === 10) {
+    if (userScore + compScore === 9) {
         endGame(userScore, compScore);
     }
-    else if (userScore + compScore < 10) {
+    else if (userScore + compScore < 9) {
         afterCirclesText.innerHTML = 'make your move';
-        afterCirclesText.style.color = '#47A0FE';
+        afterCirclesText.style.color = '#cf6bf4';
+        resultText.innerHTML = `the game continues until 9 points in total`;
+        resultText.style.color = '#fa6dbf';
     }
 }
 
@@ -377,25 +391,75 @@ function endGame(userScore, compScore) {
         resultText.style.display = 'none';
         gameFieldBlock.style.display = 'none';
         afterCirclesText.style.display = 'none';
+        endGameText.style.display = 'flex';
 
-        headerText.innerHTML = "RESULTS TABLE&nbsp;&nbsp;&nbsp;for last 10 games";
+        headerText.innerHTML = "Game Results";
         headerText.classList.remove('erase');
-        resultTable.classList.add('appearance');
+        endGameText.classList.add('appearance');
+        endGameResult.innerHTML = userScore > compScore ? 'You win!' : 'Comp won :(';
+        endGameUserScore.innerHTML = `your score : ${userScore}`;
+        endGameCompScore.innerHTML = `comp score : ${compScore}`;
 
-        const lastTenResults = gameResults.slice(-10);
-        lastTenResults.forEach(result => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${result.date}</td>
-                <td>${result.userScore}</td>
-                <td>${result.compScore}</td>
-            `;
-            resultTable.appendChild(row);
-        });
+        setTimeout(() => {
+            endGameText.classList.add('erase-text');
+            endGameText.classList.remove('appearance');
+            headerText.classList.add('erase');
+            setTimeout(() => {
+                endGameText.style.display = 'none';
+                headerText.innerHTML = "RESULTS TABLE&nbsp;&nbsp;&nbsp;for last 10 games";
+                headerText.classList.remove('erase');
+                resultTable.style.display = 'table';
+                resultTable.classList.add('appearance');
+
+                const resultRows = resultTable.querySelectorAll('tr:not(.titles)');
+                resultRows.forEach(row => row.remove());
+
+                const lastTenResults = gameResults.slice(-10);
+                lastTenResults.forEach(result => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${result.date}</td>
+                        <td>${result.userScore}</td>
+                        <td>${result.compScore}</td>
+                    `;
+                    resultTable.appendChild(row);
+                });
+                restartButton.style.display = 'flex';
+                restartButton.classList.add('appearance');
+            }, 1500);
+        }, 2500);
+        
     }, 1500);
-
-    userScore = 0;
-    compScore = 0;
 }
 
-/* console.log(`Комп выбрал ${lastCompImageIndex} User - ${userScore}, Comp - ${compScore}`); */
+restartButton.addEventListener('click', () => {
+    resultTable.classList.remove('appearance');
+    resultTable.classList.add('erase-text');
+    restartButton.classList.remove('appearance');
+    restartButton.classList.add('erase-text');
+    
+    setTimeout(() => {
+        resultTable.style.display = 'none';
+        restartButton.style.display = 'none';
+
+        currentScoreBlock.classList.remove('erase');
+        currentScoreBlock.style.display = 'flex';
+        resultText.classList.remove('erase');
+        resultText.style.display = 'flex';
+        gameFieldBlock.classList.remove('erase');
+        gameFieldBlock.style.display = 'flex';
+        afterCirclesText.classList.remove('erase');
+        afterCirclesText.style.display = 'flex';
+
+        userScore = 0;
+        compScore = 0;
+        userScoreText.innerHTML = userScore;
+        compScoreText.innerHTML = compScore;
+        resultText.innerHTML = 'the game continues until 9 points in total';
+        headerText.innerHTML = "Let's play!";
+
+        endGameText.classList.remove('erase-text');
+        resultTable.classList.remove('erase-text');
+        restartButton.classList.remove('erase-text');
+    }, 1500);
+});
